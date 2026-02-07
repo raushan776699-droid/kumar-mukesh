@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ================= HEADER ================= */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    padding: 12px 0;
+    z-index: 10;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.35;
+    transition: 0.3s;
+}
+
+nav button.active {
+    background: #fff;
+    color: #000;
+    opacity: 1;
+    animation: iconPop 0.4s ease;
+}
+
+@keyframes iconPop {
+    0% {
+        transform: scale(0.6);
+    }
+
+    60% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================= SLIDER ================= */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.8s ease;
+    opacity: 0;
+    filter: blur(12px);
+}
+
+.section.active {
+    top: 0;
+    opacity: 1;
+    filter: blur(0);
+}
+
+.white {
+    background: #f2f2f2;
+    color: #000;
+}
+
+.black {
+    background: #0a0a0a;
+    color: #fff;
+}
+
+/* ================= GLASS BOX ================= */
+.box {
+    width: 90%;
+    max-width: 500px;
+    padding: 70px 30px 35px;
+    text-align: center;
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.boxx {
+    width: 90%;
+    max-width: 500px;
+    padding: 50px 20px 35px 100px;
+    /* text-align: center; */
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.black .box {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ====== BORDER OUTSIDE HEADING ====== */
+.box-title {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    background: rgba(0, 0, 0, 0.85);
+    color: #ffffff;
+    border-radius: 20px;
+}
+
+.black .box-title {
+    background: rgba(255, 255, 255, 0.8);
+    color: #000000;
+}
+
+/* ================= PHOTO ================= */
+.photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    object-fit: cover;
+    border: 3px solid #fff;
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5; /* Z-index added to ensure clickability */
+}
+
+.photo:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
+/* Full image style - FIXED */
+.full-img {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 25px;
+    /* Changes for better fitting */
+    max-height: 75vh; /* Height ko max-height kiya taaki chhoti image stretch na ho */
+    max-width: 90%;   /* Width add kiya taaki mobile me kate nahi */
+    width: auto;      /* Aspect ratio maintain karne ke liye */
+    
+    z-index: 1000;
+    border-radius: 10px; /* Thoda smooth corners ke liye */
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* Overlay style - FIXED */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;      /* Fixed: 100vh se 100% kiya */
+    height: 100%;
+    background: rgba(0, 0, 0, 0); /* Thoda transparent black (better look) */
+    z-index: 999;     /* Image ke piche par content ke upar */
+    backdrop-filter: blur(5px); /* Background ko blur karne ke liye (optional styling) */
+}
+
+
+.skill_title {
+    margin-top: 5px;
+    color: #000000;
+    font-size: 18px;
+}
+
+#element {
+    font-weight: bold;
+    font-size: 22px;
+    color: #7508f7;
+}
+
+/* ================= CONTACT ================= */
+.contact {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+
+.contact-row {
+    display: flex;
+    gap: 18px;
+}
+
+.contact a {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.contact a:hover {
+    transform: scale(1.2);
+}

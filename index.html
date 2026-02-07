@@ -5,212 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mukesh Kumar - Portfolio</title>
-
+    <!-- Icons link  -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- css file link -->
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        /* ================= HEADER ================= */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            gap: 22px;
-            padding: 12px 0;
-            z-index: 10;
-        }
-
-        nav button {
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 20px;
-            cursor: pointer;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0.35;
-            transition: 0.3s;
-        }
-
-        nav button.active {
-            background: #fff;
-            color: #000;
-            opacity: 1;
-            animation: iconPop 0.4s ease;
-        }
-
-        @keyframes iconPop {
-            0% {
-                transform: scale(0.6);
-            }
-
-            60% {
-                transform: scale(1.3);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        /* ================= SLIDER ================= */
-        .slider {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-        }
-
-        /* ================= SECTIONS ================= */
-        .section {
-            position: absolute;
-            top: 100%;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: 0.8s ease;
-            opacity: 0;
-            filter: blur(12px);
-        }
-
-        .section.active {
-            top: 0;
-            opacity: 1;
-            filter: blur(0);
-        }
-
-        .white {
-            background: #f2f2f2;
-            color: #000;
-        }
-
-        .black {
-            background: #0a0a0a;
-            color: #fff;
-        }
-
-        /* ================= GLASS BOX ================= */
-        .box {
-            width: 90%;
-            max-width: 500px;
-            padding: 70px 30px 35px;
-            text-align: center;
-            position: relative;
-
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-        }
-
-        .boxx {
-            width: 90%;
-            max-width: 500px;
-            padding: 70px 30px 35px 85px;
-            /* text-align: center; */
-            position: relative;
-
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-        }
-
-        .black .box {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        /* ====== BORDER OUTSIDE HEADING ====== */
-        .box-title {
-            position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 4px 18px;
-            font-weight: bold;
-            letter-spacing: 1px;
-
-            background: rgba(0, 0, 0, 0.85);
-            color: #ffffff;
-            border-radius: 20px;
-        }
-
-        .black .box-title {
-            background: rgba(255, 255, 255, 0.8);
-            color: #000000;
-        }
-
-        /* ================= PHOTO ================= */
-        .photo {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #fff;
-            position: absolute;
-            top: -65px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        /* ================= CONTACT ================= */
-        .contact {
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .contact-row {
-            display: flex;
-            gap: 18px;
-        }
-
-        .contact a {
-            width: 50px;
-            height: 50px;
-            background: #fff;
-            color: #000;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            text-decoration: none;
-            transition: 0.25s;
-        }
-
-        .contact a:hover {
-            transform: scale(1.2);
-        }
-    </style>
 </head>
 
 <body>
@@ -228,9 +28,18 @@
         <!-- HOME -->
         <div class="section active white">
             <div class="box">
-                <img src="Mukesh-image.jpeg" class="photo">
+                <!-- Small size photo -->
+                <img src="Mukesh-image.jpeg" class="photo" onclick="openImage()">
+
+                <!-- Overlay for full size image -->
+                <div class="overlay" id="overlay" onclick="closeImage()"></div>
+
+                <!-- full size image -->
+                <img src="Mukesh-image.jpeg" class="full-img" id="fullImage" onclick="closeImage()">
+
                 <h1>Mukesh Kumar</h1>
-                <p> BCA Student </p>
+                <p class="skill_title">I am a <span id="element"></span></p>
+
             </div>
         </div>
 
@@ -239,14 +48,15 @@
             <div class="box">
                 <div class="box-title">ABOUT</div>
                 <p>
-                    
-                    My name is <b>Mukesh Kumar</b>. I am a <b>BCA student</b> (2025–2027) with a good understanding of <b>C
-                    Programming Language</b>. I am passionate about coding and problem-solving.
+
+                    My name is <b>Mukesh Kumar</b>. I am a <b>BCA student</b> (2025–2028) with a good understanding of
+                    <b>C
+                        Programming Language</b>. I am passionate about coding and problem-solving.
 
                     I am highly motivated, eager to learn, and dedicated to my work. I face challenges with a positive
                     mindset and never give up easily. My goal is to continuously improve my technical skills and grow as
                     a successful IT professional.
-                    
+
                 </p>
             </div>
         </div>
@@ -256,8 +66,10 @@
             <div class="boxx">
                 <div class="box-title">SKILLS</div>
                 <ul>
-                    <li>C Programming Language</li>
-                    <li>Farmer</li>
+                    <li>Excel</li>
+                    <li>C language</li>
+                    <li>Good in Communication</li>
+                    <li>Basic knowledge of compuer</li>
                 </ul>
             </div>
         </div>
@@ -279,9 +91,8 @@
                         <a href="" target="_blank"><i class="fa-brands fa-facebook"></i></a>
                         <a href="mailto:mukeskumar8002@gmail.com"><i class="fa-solid fa-envelope"></i></a>
                     </div>
-                    <p>
                     <div class="address">📍📍 Bihar, India 📍📍</div>
-                    </p>
+
                 </div>
             </div>
 
@@ -290,42 +101,8 @@
 
     </div>
 
-    <script>
-        const sections = document.querySelectorAll(".section");
-        const buttons = document.querySelectorAll("nav button");
-        let current = 0, scrolling = false;
-
-        function go(index, btn) {
-            if (index === current || scrolling) return;
-            scrolling = true;
-
-            sections[current].classList.remove("active");
-            sections[current].style.top = index > current ? "-100%" : "100%";
-
-            sections[index].style.top = "0";
-            sections[index].classList.add("active");
-
-            buttons[current].classList.remove("active");
-            btn.classList.add("active");
-
-            current = index;
-            setTimeout(() => scrolling = false, 900);
-        }
-
-        window.addEventListener("wheel", e => {
-            if (scrolling) return;
-            if (e.deltaY > 0 && current < sections.length - 1) buttons[current + 1].click();
-            else if (e.deltaY < 0 && current > 0) buttons[current - 1].click();
-        });
-
-        let startY = 0;
-        slider.addEventListener("touchstart", e => startY = e.touches[0].clientY);
-        slider.addEventListener("touchend", e => {
-            let diff = startY - e.changedTouches[0].clientY;
-            if (diff > 50 && current < sections.length - 1) buttons[current + 1].click();
-            else if (diff < -50 && current > 0) buttons[current - 1].click();
-        });
-    </script>
+    <!-- javascript file link -->
+    <script src="script.js"></script>
 
 </body>
 
